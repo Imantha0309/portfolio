@@ -1,0 +1,505 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>portfolio</title>
+  <meta name="description" content="Minimal modern portfolio of Imantha Ushan — UI/UX & Web Designer from Sri Lanka." />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- EmailJS -->
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+  </script>
+  <script type="text/javascript">
+    (function(){
+        emailjs.init({
+          publicKey: "ByMaLfQzcZKaKkMCe",
+        });
+    })();
+  </script>
+    <script>
+    emailjs.init("ByMaLfQzcZKaKkMCe"); 
+    
+    function testEmail() {
+      emailjs.send("service_4p9vfjo", "template_izebr8l", {
+        name: "Test User",
+        email: "test@example.com",
+        subject: "Test Subject",
+        message: "Test message"
+      })
+      .then(() => alert("SUCCESS!"))
+      .catch((err) => {
+        console.error("ERROR:", err);
+        alert("FAILED: " + JSON.stringify(err));
+      });
+    }
+  </script>
+
+  <script src="script.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#work">Skip to work</a>
+
+  <!-- Header / Navbar -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-mark"><image src="assets/logo.png" alt="Logo" width="20" height="20" /></span>
+        <span class="brand-text">Imantha Ushan</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#home" data-section="home">Home</a>
+        <a class="nav-link" href="#work" data-section="work">Work</a>
+        <a class="nav-link" href="#about" data-section="about">About</a>
+        <a class="nav-link" href="#credentials" data-section="credentials">Credentials</a>
+        <a class="nav-link" href="#contact" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span id="themeIcon" aria-hidden="true">☀</span>
+          <span id="themeText">Light</span>
+        </button>
+
+        <a class="btn btn-primary" href="#work">View Work</a>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <div class="container mobile-menu-inner">
+          <a href="#home" class="mobile-link">Home</a>
+          <a href="#work" class="mobile-link">Work</a>
+          <a href="#about" class="mobile-link">About</a>
+          <a href="#credentials" class="mobile-link">Credentials</a>
+          <a href="#contact" class="mobile-link">Contact</a>
+          <a class="btn btn-primary mobile-cta" href="#work">View Work</a>
+        </div>
+      </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill">UI/UX & Web Designer</p>
+          <h1>I design clean websites that feel fast, simple </h1>
+          <p class="lead">
+            I build modern UI with responsive layouts, and real usability.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">See my Work</a>
+            <a class="btn btn-ghost" target="_blank" href="assets/Imanthas CV.pdf" aria-label="Download CV" title="cv">
+              Download CV
+            </a>
+          </div>
+
+          <div class="hero-social">
+            <a class="icon-btn" href="mailto:Imanthaushan0309@gmail.com">
+              <img src="assets/gmail.png" alt="Email" width="20" height="20" />
+              <span>Gmail</span>
+            </a>
+
+            <a class="icon-btn" href="https://github.com/Imantha0309" target="_blank" rel="noreferrer">
+              <img src="assets/github.png" alt="GitHub" width="20" height="20" />
+               <span>GitHub</span>
+            </a>
+
+            <a class="icon-btn" href="https://www.linkedin.com/in/imantha-ushan/" target="_blank" rel="noreferrer">
+              <img src="assets/linkdin.png" alt="LinkedIn" width="20" height="20" />
+              <span>LinkedIn</span>
+            </a>
+
+            <a class="icon-btn" href="https://www.instagram.com/imantha_ushan__/" target="_blank" rel="noreferrer">
+              <img src="assets/ig.png" alt="Instagram" width="20" height="20" />
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Animated hero visual">
+          <div class="hero-visual-card">
+            <div class="hero-visual-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="hero-visual-title">Interactive Constellation animat (did by using javascript)</span>
+            </div>
+            <canvas id="heroCanvas" class="hero-canvas"></canvas>
+            <p class="hero-visual-note">
+              Moves with your cursor. Lightweight. Respects reduced motion.
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <h2>My Projects</h2>
+        </div>
+
+        <div class="grid projects">
+          <!-- Project Card -->
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Project thumbnail"><img width=100% height=100% src="assets/habbittracker logo.png" alt="Project thumbnail"></div>
+
+            <div class="gh-row">
+              <span class="gh-icon">🔗</span>
+              <a href="https://github.com/Imantha0309/HabitTracker" target="_blank"
+                rel="noreferrer">https://github.com/Imantha0309/HabitTracker</a>
+            </div>
+
+            <div class="card-body">
+              <h3>Habit Tracker android app</h3>
+              <p class="muted">Minimal dashboard UI with streaks, habits, and daily flow.</p>
+              <div class="tags">
+                <span class="tag">kotlin</span><span class="tag">sqlite</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small btn-ghost" href="https://github.com/Imantha0309/HabitTracker" target="_blank"
+                  rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Project thumbnail"><img width=100% height=100% src="assets/doc.png" alt="Project thumbnail"></div>
+            <div class="gh-row">
+              <span class="gh-icon">🔗</span>
+              <a href="https://github.com/Imantha0309/doctor-reports-and-feed-pack-portal" target="_blank"
+                rel="noreferrer">https://github.com/Imantha0309/doctor-reports-and-feed-pack-portal</a>
+            </div>
+            <div class="card-body">
+              <h3>EC Healthcare Portal</h3>
+              <p class="muted">Frontend-forward architecture</p>
+              <div class="tags">
+                <span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Shell</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small btn-primary" target="_blank" href="https://imantha0309.github.io/doctor-reports-and-feed-pack-portal/">Live Demo</a>
+                <a class="btn btn-small btn-ghost" href="https://github.com/Imantha0309/doctor-reports-and-feed-pack-portal" target="_blank"
+                  rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Project thumbnail"><img width=100% height=100% src="assets/library.png" alt="Project thumbnail"></div>
+            <div class="gh-row">
+              <span class="gh-icon">🔗</span>
+              <a href="https://github.com/Imantha0309/online-library-management-system" target="_blank"
+                rel="noreferrer">https://github.com/Imantha0309/online-library-management-system</a>
+            </div>
+            <div class="card-body">
+              <h3>Online Library Management System</h3>
+              <p class="muted">Spring Boot web application for managing library operations</p>
+              <div class="tags">
+                <span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small btn-primary" target="_blank" href="https://imantha0309.github.io/online-library-management-system/">Live Demo</a>
+                <a class="btn btn-small btn-ghost" href="https://github.com/Imantha0309/online-library-management-system" target="_blank"
+                  rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Project thumbnail"><img width=100% height=100% src="assets/vintage.png" alt="Project thumbnail"></div>
+            <div class="gh-row">
+              <span class="gh-icon">🔗</span>
+              <a href="https://github.com/Imantha0309/vintage-web-design-ui" target="_blank"
+                rel="noreferrer">https://github.com/Imantha0309/vintage-web-design-ui</a>
+            </div>
+            <div class="card-body">
+              <h3>Vintage Web Design UI</h3>
+              <p class="muted">front-end web implementation of a vintage-style </p>
+              <div class="tags">
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small btn-primary" target="_blank" href="https://imantha0309.github.io/vintage-web-design-ui/">Live Demo</a>
+                <a class="btn btn-small btn-ghost" href="https://github.com/Imantha0309/vintage-web-design-ui" target="_blank"
+                  rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Project thumbnail"><img width=100% height=100% src="assets/colombo.png" alt="Project thumbnail"></div>
+            <div class="gh-row">
+              <span class="gh-icon">🔗</span>
+              <a href="https://www.figma.com/design/aDKdmzJKXkCaXXunxi2rT0/Untitled?node-id=0-1&t=WxbLhYAkSIeNx2we-1" target="_blank"
+               rel="noreferrer">https://www.figma.com/design/webui</a>
+            </div>
+            <div class="card-body">
+              <h3>Figma web ui</h3>
+              <p class="muted">Desing a web ui using Figma.<br>whith animation and responsive design</p>
+              <div class="tags">
+                <span class="tag">figma</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small btn-primary" target="_blank" href="https://www.figma.com/proto/aDKdmzJKXkCaXXunxi2rT0/Untitled?node-id=0-1&t=WxbLhYAkSIeNx2we-1">Live Demo</a>
+                <a class="btn btn-small btn-ghost" target="_blank" href="https://www.figma.com/design/aDKdmzJKXkCaXXunxi2rT0/Untitled?node-id=0-1&t=WxbLhYAkSIeNx2we-1" target="_blank"
+                  rel="noreferrer">Figma</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="thumb" role="img" aria-label="Project thumbnail"><img width=100% height=100% src="assets/SLTB app UI.png" alt="Project thumbnail"></div>
+            <div class="gh-row">
+              <span class="gh-icon">🔗</span>
+              <a href="https://www.figma.com/design/IHEt4U8dqez7xFikyNjh5G/Untitled?node-id=0-1&t=MlP4vzSQej8wg7gi-1" target="_blank"
+                rel="noreferrer">Figma  App Ui</a>
+            </div>
+            <div class="card-body">
+              <h3>SLTB App UI</h3>
+              <p class="muted">Build concept CTB app ui using Figma.<br>whith animation and responsive design</p>
+              <div class="tags">
+                <span class="tag">UX</span><span class="tag">Figma</span><span class="tag">Mobile</span>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small btn-primary" href="https://www.figma.com/proto/IHEt4U8dqez7xFikyNjh5G/Untitled?node-id=0-1&t=MlP4vzSQej8wg7gi-1">Live Demo</a>
+                <a class="btn btn-small btn-ghost" href="https://www.figma.com/design/IHEt4U8dqez7xFikyNjh5G/Untitled?node-id=0-1&t=MlP4vzSQej8wg7gi-1" target="_blank"
+                  rel="noreferrer">figma</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About</h2>
+        </div>
+
+        <div class="about">
+          <div class="about-photo">
+            <img src="assets/me.png" alt="my photo"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e9eef7%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23607090%22 dy=%228%22>Put your photo: assets/me.jpg</text></svg>';">
+          </div>
+
+          <div class="about-text">
+            <h3>Imantha Ushan</h3>
+            <p class="muted">
+              <H1>UI/UX & Web Developer</H1> 
+            </p>
+
+            <ul class="bullets">
+              <li><strong>Focus:</strong> Landing pages, UI systems, responsive websites</li>
+              <li><strong>Tools:</strong> Figma,github,wordpress</li>
+              <li><strong>Languages:</strong>Html,css,javascript,php,java,python,kotlin</li>
+            </ul>
+
+        <div class="hero-social">
+        <a class="icon-btn"
+          href="mailto:imanthaushan0309@gmail.com"
+          aria-label="Send email to Imantha">
+          <img src="assets/gmail.png" alt="" width="20" height="20" />
+          <span>Gmail</span>
+        </a>
+
+        <a class="icon-btn"
+          href="https://github.com/Imantha0309"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Imantha's GitHub profile">
+          <img src="assets/github.png" alt="" width="20" height="20" />
+          <span>GitHub</span>
+        </a>
+
+        <a class="icon-btn"
+          href="https://www.linkedin.com/in/imantha-ushan/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Imantha's LinkedIn profile">
+          <img src="assets/linkdin.png" alt="" width="20" height="20" />
+          <span>LinkedIn</span>
+        </a>
+
+        <a class="icon-btn"
+          href="https://www.instagram.com/imantha_ushan__/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Imantha's Instagram profile">
+          <img src="assets/ig.png" alt="" width="20" height="20" />
+          <span>Instagram</span>
+        </a>
+      </div>
+
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head">
+          <h2>Credentials</h2>
+        </div>
+
+        <div class="grid creds">
+          <article class="card">
+            <div class="card-body">
+              <h3>Qualifications</h3>
+              <ul class="list">
+                <li>Information Technology  Undergraduate in SLIIT</li>
+                <li>Diploma in Information Technology at ESOFT Metro Campus </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <h3>Certifications</h3>
+              <ul class="list">
+                <li>University of Moratuwa — Web Design for Beginners</li>
+                <li>University of Moratuwa — Front-End Web Development</li>
+                <li>Great Learning — UI/UX Foundations</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <h3>Core Skills</h3>
+              <div class="tags">
+                <span class="tag">UI Design</span>
+                <span class="tag">UX Basics</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Java</span>
+                <span class="tag">Python</span>
+                <span class="tag">php</span>
+                <span class="tag">wordpress</span>
+                <span class="tag">figma</span>
+                <span class="tag">Adobe photoshop</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact</h2>
+        </div>
+
+        <div class="contact-grid">
+          <form class="card form" id="contactForm" novalidate>
+            <div class="card-body">
+              <div class="form-row">
+                <label>
+                  <span>Name</span>
+                  <input type="text" name="name" id="name" placeholder="Your name" required />
+                </label>
+
+                <label>
+                  <span>Email</span>
+                  <input type="email" name="email" id="email" placeholder="you@example.com" required />
+                </label>
+              </div>
+
+              <label>
+                <span>Subject</span>
+                <input type="text" name="subject" id="subject" placeholder="" required />
+              </label>
+
+              <label>
+                <span>Message</span>
+                <textarea name="message" id="message" placeholder="Write your message..." rows="6" required></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">SEND</button>
+                <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+              </div>
+            </div>
+          </form>
+
+          <aside class="card contact-side">
+            <div class="card-body">
+              <h3>Quick Links</h3>
+              <p class="muted">One click to reach me.</p>
+
+              <div class="contact-buttons">
+                <a class="btn btn-ghost" href="mailto:imanthaushan0309@gmail.com" aria-label="Email via Gmail">
+                  Gmail
+                </a>
+                <a class="btn btn-ghost" href="https://www.instagram.com/imantha_ushan__/" target="_blank" rel="noreferrer"
+                  aria-label="Instagram profile">
+                  Instagram
+                </a>
+                <a class="btn btn-ghost" href="https://www.linkedin.com/in/imantha-ushan/" target="_blank" rel="noreferrer"
+                  aria-label="LinkedIn profile">
+                  LinkedIn
+                </a>
+                <a class="btn btn-ghost" href="https://github.com/Imantha0309" target="_blank" rel="noreferrer"
+                  aria-label="GitHub profile">
+                  GitHub
+                </a>
+              </div>
+
+              <div class="divider"></div>
+
+              <ul class="list">
+                <li><strong>Email:</strong> imanthaushan0309@gmail.com</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Imantha Ushan</p>
+      <div class="footer-links">
+        <a href="mailto:imanthaushan0309@gmail.com">Email</a>
+        <a href="https://github.com/USERNAME" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/USERNAME" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://instagram.com/USERNAME" target="_blank" rel="noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span id="toastText">Done.</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
