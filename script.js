@@ -81,6 +81,49 @@
 
   sections.forEach((sec) => observer.observe(sec));
 
+  // Scroll velocity animation for project cards
+  const projectCards = document.querySelectorAll('.project');
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+
+  function updateProjectScroll() {
+    const scrollY = window.scrollY;
+    const velocity = (scrollY - lastScrollY) * 0.5; // Smooth velocity factor
+    
+    projectCards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+      
+      if (isInView) {
+        // Alternate direction for each card
+        const direction = index % 2 === 0 ? 1 : -1;
+        const offset = velocity * direction * 0.3; // Slow movement
+        
+        card.style.transform = `translateY(${offset}px)`;
+        card.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+      }
+    });
+    
+    lastScrollY = scrollY;
+    ticking = false;
+    
+    // Reset transforms slowly
+    setTimeout(() => {
+      projectCards.forEach(card => {
+        card.style.transform = 'translateY(0)';
+      });
+    }, 100);
+  }
+
+  function onScroll() {
+    if (!ticking && !prefersReducedMotion) {
+      window.requestAnimationFrame(updateProjectScroll);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
   // Toast
   const toast = document.getElementById("toast");
   const toastText = document.getElementById("toastText");
@@ -97,7 +140,7 @@
     }, 2500);
   }
 
-  // Contact form (EmailJS integration)
+  // Contact form (EmailJS integration) - Optional, only if form exists
   const form = document.getElementById("contactForm");
   const clearBtn = document.getElementById("clearBtn");
 
@@ -106,26 +149,27 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email);
   }
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const subject = document.getElementById("subject").value.trim();
-    const message = document.getElementById("message").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
 
-    // Validation
-    if (!name || !email || !subject || !message) {
-      showToast("Please fill all fields.");
-      return;
-    }
-    if (!isValidEmail(email)) {
-      showToast("Please enter a valid email address.");
-      return;
-    }
+      // Validation
+      if (!name || !email || !subject || !message) {
+        showToast("Please fill all fields.");
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showToast("Please enter a valid email address.");
+        return;
+      }
 
-    // Show loading state
-    const submitBtn = form.querySelector('button[type="submit"]');
+      // Show loading state
+      const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = "SENDING...";
@@ -170,12 +214,15 @@
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
       });
-  });
+    });
 
-  clearBtn.addEventListener("click", () => {
-    form.reset();
-    showToast("Form cleared.");
-  });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        form.reset();
+        showToast("Form cleared.");
+      });
+    }
+  }
 
   // HERO CANVAS ANIMATION (Constellation)
   const canvas = document.getElementById("heroCanvas");
@@ -205,7 +252,7 @@
   const points = [];
   const POINTS = 55;
   const MAX_LINK_DIST = 120;
-  const SPEED = 0.35;
+  const SPEED = 0.75;
 
   function rand(min, max) {
     return Math.random() * (max - min) + min;

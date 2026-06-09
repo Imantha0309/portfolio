@@ -1,0 +1,359 @@
+/* Projects Marquee Component Styles */
+
+.projects-marquee {
+  width: 100%;
+  background: #0d1117;
+  padding: 60px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-row {
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.marquee-row:last-child {
+  margin-bottom: 0;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 24px;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Row 1 - Scroll Left */
+.marquee-left .marquee-track {
+  animation: scrollLeft 40s linear infinite;
+}
+
+/* Row 2 - Scroll Right */
+.marquee-right .marquee-track {
+  animation: scrollRight 35s linear infinite;
+}
+
+/* Pause animation on hover */
+.marquee-row.paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Project Card */
+.project-card {
+  min-width: 380px;
+  max-width: 380px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-color, #5aa7ff);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent-color, #5aa7ff);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* Project Image/Placeholder */
+.project-image {
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(135deg, 
+    rgba(90, 167, 255, 0.15), 
+    rgba(147, 245, 255, 0.1)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, 
+    rgba(255, 255, 255, 0.1), 
+    transparent 70%
+  );
+}
+
+.project-emoji {
+  font-size: 64px;
+  z-index: 1;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+/* Project Content */
+.project-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #e6edf3;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.project-description {
+  margin: 0;
+  font-size: 14px;
+  color: #8b949e;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 42px;
+}
+
+/* Tags */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tag {
+  padding: 4px 10px;
+  background: rgba(90, 167, 255, 0.15);
+  border: 1px solid rgba(90, 167, 255, 0.3);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #79c0ff;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.project-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid;
+  cursor: pointer;
+}
+
+.btn-demo {
+  background: #1f6feb;
+  border-color: #1f6feb;
+  color: #ffffff;
+}
+
+.btn-demo:hover {
+  background: #388bfd;
+  border-color: #388bfd;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(31, 111, 235, 0.4);
+}
+
+.btn-github {
+  background: transparent;
+  border-color: #30363d;
+  color: #e6edf3;
+}
+
+.btn-github:hover {
+  background: #30363d;
+  border-color: #8b949e;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .projects-marquee {
+    padding: 40px 0;
+  }
+
+  .marquee-row {
+    margin-bottom: 16px;
+  }
+
+  .marquee-track {
+    gap: 16px;
+  }
+
+  .project-card {
+    min-width: 300px;
+    max-width: 300px;
+  }
+
+  .project-image {
+    height: 140px;
+  }
+
+  .project-emoji {
+    font-size: 48px;
+  }
+
+  .project-content {
+    padding: 16px;
+  }
+
+  .project-title {
+    font-size: 16px;
+  }
+
+  .project-description {
+    font-size: 13px;
+    min-height: 38px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  /* Faster animations on mobile */
+  .marquee-left .marquee-track {
+    animation-duration: 30s;
+  }
+
+  .marquee-right .marquee-track {
+    animation-duration: 25s;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-card {
+    min-width: 260px;
+    max-width: 260px;
+  }
+
+  .project-image {
+    height: 120px;
+  }
+
+  .project-emoji {
+    font-size: 40px;
+  }
+
+  .project-content {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .project-title {
+    font-size: 15px;
+  }
+
+  .project-buttons {
+    flex-direction: column;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+  
+  .project-card:hover {
+    transform: none;
+  }
+  
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* Light Theme Override (Optional) */
+@media (prefers-color-scheme: light) {
+  .projects-marquee {
+    background: #ffffff;
+  }
+
+  .project-card {
+    background: #f6f8fa;
+    border-color: #d0d7de;
+  }
+
+  .project-title {
+    color: #24292f;
+  }
+
+  .project-description {
+    color: #57606a;
+  }
+
+  .tag {
+    background: rgba(31, 111, 235, 0.1);
+    border-color: rgba(31, 111, 235, 0.2);
+    color: #0969da;
+  }
+
+  .btn-github {
+    color: #24292f;
+    border-color: #d0d7de;
+  }
+
+  .btn-github:hover {
+    background: #f6f8fa;
+    border-color: #57606a;
+  }
+}
